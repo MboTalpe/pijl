@@ -2,9 +2,12 @@
 import * as data from './data.js';
 import { bepaal, volg } from './kern.js';
 import { maakSchud } from './schud.js';
+import { isPremium, maakSlot, wissel } from './premium.js';
+import { balk, effecten } from './shop.js';
 
 const el = id => document.getElementById(id);
-const pijl = el('pijl'), noord = el('noord'), titel = el('titel'), doe = el('doe'), knop = el('knop'), bron = el('bron');
+const pijl = el('pijl'), noord = el('noord'), titel = el('titel'), doe = el('doe'), knop = el('knop'), bron = el('bron'),
+  meters = el('meters'), upgrade = el('upgrade'), premium = el('premium'), prijs = el('prijs');
 let locatie = null, locatieFout = null, kompas = null, getoond = null, vorigeFrame = 0;
 
 // ---------- locatie
@@ -60,6 +63,9 @@ function toon(u, t) {
   } else getoond = null;
   pijl.toggleAttribute('hidden', !naald);
   noord.hidden = !(naald && u.modus === 'noord');
+  const m = naald && isPremium() ? u.meters.toLocaleString('nl-BE') + ' m' : '';
+  if (meters.textContent !== m) { meters.textContent = m; meters.hidden = !m; }
+  effecten(u);
   const a = naald ? '' : u.titel, b = naald ? '' : u.doe;
   if (titel.textContent !== a) titel.textContent = a;
   if (doe.textContent !== b) doe.textContent = b;
@@ -72,10 +78,10 @@ function lus(t) {
 async function wakker() { try { await navigator.wakeLock?.request('screen'); } catch { /* mag mislukken */ } }
 
 function begin() {
-  const schud = maakSchud(window.wisselThema);   // pas hier, zodat de 8-beweging vooraf niet meetelt
+  const schud = maakSchud(() => { window.wisselThema(); balk(); });   // pas hier, zodat de 8-beweging vooraf niet meetelt
   addEventListener('devicemotion', e => schud(e, performance.now()));
   document.body.classList.remove('vraag');
-  knop.hidden = true; bron.hidden = true;
+  knop.hidden = true; bron.hidden = true; toonKnop();
   wakker();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wakker(); });
   requestAnimationFrame(t => { vorigeFrame = t; lus(t); });
@@ -90,5 +96,20 @@ knop.addEventListener('click', () => {
     knop.addEventListener('click', begin, { once: true });
   } else begin();
 }, { once: true });
+
+// ---------- premium
+const PRIJS = prijs.textContent, toonKnop = () => { upgrade.textContent = isPremium() ? 'Premium' : 'Upgrade to Premium'; upgrade.hidden = isPremium() && knop.hidden; };
+upgrade.addEventListener('click', () => { prijs.textContent = PRIJS; el('hoe').textContent = ''; premium.showModal(); });
+el('sluit').addEventListener('click', () => premium.close());
+el('koop').addEventListener('click', () => { el('hoe').textContent = 'Vraag het aan wie je deze app doorstuurde.'; });
+const slot = maakSlot(() => {
+  prijs.textContent = wissel() ? 'Premium staat aan' : 'Premium staat uit'; toonKnop();
+  setTimeout(() => premium.close(), 1200);
+});
+prijs.addEventListener('pointerdown', () => slot.neer(performance.now()));
+prijs.addEventListener('pointerup', () => slot.op(performance.now()));
+for (const s of ['pointercancel', 'pointerleave']) prijs.addEventListener(s, () => slot.weg());
+prijs.addEventListener('contextmenu', e => e.preventDefault());
+toonKnop();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

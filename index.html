@@ -17,9 +17,46 @@
 </head>
 <body>
 <p id="noord" hidden>Noord</p>
-<svg id="pijl" viewBox="-50 -50 100 100" role="img" aria-label="Pijl naar de McDonald's" hidden><path d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></svg>
+<p id="vip" hidden>VIP</p>
+<svg id="vormen" width="0" height="0" aria-hidden="true">
+<defs>
+<linearGradient id="k-regenboog" gradientUnits="userSpaceOnUse" x1="0" y1="-46" x2="0" y2="46"><stop offset=".08" stop-color="#E5352B"/><stop offset=".28" stop-color="#F58A1F"/><stop offset=".45" stop-color="#F4CC22"/><stop offset=".62" stop-color="#3BA64A"/><stop offset=".8" stop-color="#2B72D9"/><stop offset="1" stop-color="#8A3FC4"/></linearGradient>
+<linearGradient id="k-goud" gradientUnits="userSpaceOnUse" x1="-34" y1="-46" x2="30" y2="46"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".35" stop-color="#E3B02C"/><stop offset=".55" stop-color="#FFE68A"/><stop offset=".8" stop-color="#B8821A"/><stop offset="1" stop-color="#EBC04A"/></linearGradient>
+<g id="s-gewoon"><path fill="currentColor" d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></g>
+<g id="s-friet" fill="#F8C93A" stroke="#C98A12" stroke-width="1.6" stroke-linejoin="round"><path d="M-7-36H7V46H-7Z"/><path d="M3-36V44" stroke="#E3A920" stroke-width="3"/><path d="M0-46 34-8 24 2-7-33Z"/><path d="M0-46-34-8-24 2 7-33Z"/></g>
+<g id="s-ketchup"><path fill="#D7261E" stroke="#D7261E" stroke-width="7" stroke-linejoin="round" d="M0-42 30-8 23-2 5-21V42H-5V-21L-23-2-30-8Z"/><path d="M-3-37-24-13" stroke="#FF8A80" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="s-pixel" fill="currentColor" shape-rendering="crispEdges"><path d="M-4-46H4V-38H12V-30H20V-22H28V-14H36V-2H24V-10H16V-18H8V46H-8V-18H-16V-10H-24V-2H-36V-14H-28V-22H-20V-30H-12V-38H-4Z"/></g>
+<g id="s-regenboog"><path fill="url(#k-regenboog)" d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></g>
+<g id="s-goud"><path fill="url(#k-goud)" stroke="#8F6412" stroke-width="1.4" stroke-linejoin="round" d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></g>
+</defs></svg>
+<svg id="pijl" viewBox="-50 -50 100 100" role="img" aria-label="Pijl naar de McDonald's" hidden><use id="vorm" href="#s-gewoon"/></svg>
 <div id="tekst" role="status"><h1 id="titel"></h1><p id="doe"></p></div>
 <button id="knop" type="button">Start</button>
+<div id="onder">
+<p id="meters" hidden></p>
+<p id="woorden" hidden></p>
+<div id="knoppen"><button id="upgrade" type="button">Upgrade to Premium</button><button id="naarshop" type="button">Shop</button></div>
+</div>
 <p id="bron">Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+<dialog id="premium" aria-labelledby="ptitel">
+<button id="sluit" class="sluit" type="button" aria-label="Sluiten">✕</button>
+<h2 id="ptitel">Premium</h2>
+<p>Zie hoeveel meter het nog is.</p>
+<div id="beelden"><img src="premium-licht.png" width="390" height="844" alt="Premium in het licht: een pijl met het aantal meters eronder"><img src="premium-donker.png" width="390" height="844" alt="Premium in het donker: een pijl met het aantal meters eronder"></div>
+<p id="prijs">€15 per maand</p>
+<button id="koop" type="button">Word Premium</button>
+<p id="hoe" role="status"></p>
+<p class="klein">Hobbyproject, niet van McDonald's.</p>
+</dialog>
+<dialog id="shop" aria-labelledby="stitel">
+<button id="shopsluit" class="sluit" type="button" aria-label="Sluiten">✕</button>
+<header><h2 id="stitel">Shop</h2><p id="saldo"></p><p id="kassa" role="status"></p></header>
+<button id="bonus" type="button"></button>
+<h3>Coins</h3><div id="pakken" class="rek"></div>
+<h3>Skins</h3><div id="rek-skin" class="rek"></div>
+<h3>Achtergronden</h3><div id="rek-achtergrond" class="rek"></div>
+<h3>Extra's</h3><div id="rek-extra" class="rek breed"></div>
+<p class="klein">Nepgeld. Er wordt nooit iets aangerekend. Hobbyproject, niet van McDonald's.</p>
+</dialog>
 </body>
 </html>

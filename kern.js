@@ -16,7 +16,7 @@ const R = 6371008.8, rad = Math.PI / 180;
 export const norm = h => ((h % 360) + 360) % 360;
 export const verschil = (van, naar) => norm(naar - van + 180) - 180; // kortste draai, -180..180
 
-export function afstand(a, b) { // enkel intern; komt nooit op het scherm
+export function afstand(a, b) { // komt enkel in Premium op het scherm
   const s = Math.sin((b[0] - a[0]) * rad / 2) ** 2 +
     Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin((b[1] - a[1]) * rad / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(s));
@@ -99,7 +99,7 @@ export function bepaal({ veilig = true, locatie, locatieFout, kompas, data, nu }
   if (lijst[1] && lijst[1][0] - d <= marge)
     return M('TWIJFEL', 'Twee even goede richtingen', live ? 'Wandel een stukje verder, dan weet ik het zeker.' : 'Ik kan hier niet eerlijk kiezen.');
   const richting = peiling(p, doel);
-  if (!live) return { type: 'naald', modus: 'noord', hoek: richting, roos: 0, doel };
+  if (!live) return { type: 'naald', modus: 'noord', hoek: richting, roos: 0, doel, meters: rond(d, nauwkeurig) };
 
   if (!Number.isFinite(kompas.tijd) || nu - kompas.tijd > GRENS.kompasMaxLeeftijd)
     return M('KOMPAS_STIL', 'Je kompas reageert niet', 'Sluit de app en open ze opnieuw.');
@@ -107,7 +107,9 @@ export function bepaal({ veilig = true, locatie, locatieFout, kompas, data, nu }
     return M('KOMPAS_KALIBREREN', 'Je kompas is in de war', 'Ga weg van metaal en draai je gsm in een 8.');
   const kijk = kijkrichting(kompas);
   if (kijk === null) return M('SCHUIN', 'Hou je gsm wat platter', 'Zoals een echt kompas.');
-  return { type: 'naald', modus: 'live', hoek: norm(richting - kijk), roos: norm(-kijk), doel };
+  return { type: 'naald', modus: 'live', hoek: norm(richting - kijk), roos: norm(-kijk), doel, meters: rond(d, nauwkeurig) };
 }
+/** Afstand in vogelvlucht (Premium), niet preciezer afgerond dan de locatie toelaat. */
+export const rond = (d, a) => { const s = a <= 20 ? 10 : a <= 60 ? 50 : 100; return Math.round(d / s) * s; };
 /** Volgende doorlopende hoek, zodat de naald nooit de lange weg rond draait. */
 export const volg = (vorige, doel) => vorige == null ? doel : vorige + verschil(norm(vorige), doel);

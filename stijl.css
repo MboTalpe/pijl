@@ -10,8 +10,7 @@ body {
   -webkit-user-select: none; user-select: none;
 }
 body > * { grid-area: 1 / 1; }
-#pijl { width: min(68vmin, 520px); height: min(68vmin, 520px); overflow: visible; will-change: transform; }
-#pijl path { fill: var(--voor); }
+#pijl { width: min(68vmin, 52vh, 520px); height: min(68vmin, 52vh, 520px); overflow: visible; will-change: transform; }
 #tekst { padding: 24px; max-width: 26em; text-wrap: balance; }
 #titel { font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
 #titel:empty, #doe:empty { display: none; }
@@ -24,3 +23,52 @@ body.vraag #knop { align-self: end; margin-bottom: 22vh; }
 #noord { align-self: start; margin-top: max(20px, env(safe-area-inset-top)); font-size: 15px; }
 #bron { align-self: end; margin-bottom: max(20px, env(safe-area-inset-bottom)); font-size: 13px; }
 a { color: inherit; }
+
+#meters { line-height: 1; font-size: 44px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+#upgrade, #naarshop, #bonus, #koop { font: 600 16px/1 system-ui, -apple-system, sans-serif; border-radius: 999px; cursor: pointer; }
+#upgrade, #naarshop, #bonus { padding: 14px 22px; color: var(--voor); background: none; border: 2px solid var(--voor); }
+body.vraag #onder { display: none; }
+#premium, #shop { margin: 0; border: 0; padding: 56px 24px 28px; width: 100%; max-width: none; height: 100%; max-height: none; overflow-y: auto; background: var(--achter); color: var(--voor); }
+#premium[open] { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; }
+#premium h2, #shop h2 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+.sluit { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; font-size: 22px; color: var(--voor); background: none; border: 0; cursor: pointer; }
+#beelden { display: flex; gap: 14px; justify-content: center; margin: 6px 0; }
+#beelden img { width: auto; height: min(42vh, 380px); border: 2px solid var(--voor); border-radius: 20px; }
+#prijs { padding: 10px 20px; font-size: 26px; font-weight: 700; touch-action: manipulation; -webkit-touch-callout: none; }
+#koop { padding: 18px 34px; font-size: 18px; color: var(--achter); background: var(--voor); border: 0; }
+#hoe { min-height: 1.4em; max-width: 22em; }
+.klein { font-size: 13px; }
+button:focus-visible { outline: 3px solid var(--voor); outline-offset: 3px; }
+#vormen { position: absolute; }
+#onder { align-self: end; margin-bottom: max(60px, calc(env(safe-area-inset-bottom) + 44px)); display: grid; justify-items: center; gap: 12px; }
+#knoppen { display: flex; gap: 10px; }
+#woorden { font-size: 20px; font-weight: 600; }
+#vip { align-self: start; justify-self: start; margin: max(18px, env(safe-area-inset-top)) 0 0 20px; font-size: 15px; font-weight: 800; padding: 3px 10px; border: 2px solid var(--voor); border-radius: 6px; }
+@media (max-height: 500px) and (orientation: landscape) { #onder { align-self: center; justify-self: end; margin: 0 24px 0 0; } #knoppen { flex-direction: column; } }
+
+:root[data-achtergrond="mayo"] { --voor: #2A1F00; --achter: #FFF1C9; } :root[data-achtergrond="mayo"][data-thema="donker"] { --voor: #FFF1C9; --achter: #4A3A0C; }
+:root[data-achtergrond="augurk"] { --voor: #14300F; --achter: #CFE8B5; } :root[data-achtergrond="augurk"][data-thema="donker"] { --voor: #E6F5D6; --achter: #1F4A25; }
+:root[data-achtergrond="nacht"] { --voor: #0B1440; --achter: #CBD6FF; } :root[data-achtergrond="nacht"][data-thema="donker"] { --voor: #DCE4FF; --achter: #0B1440; }
+
+#shop { padding: 0 20px 32px; }
+#shop[open] { display: block; }
+#shop > * { max-width: 560px; margin-inline: auto; }
+#shop header { position: sticky; top: 0; z-index: 1; padding: 16px 0 12px; background: var(--achter); border-bottom: 2px solid var(--voor); }
+.sluit { z-index: 2; }
+#saldo { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#kassa { font-size: 15px; min-height: 1.4em; }
+#bonus { display: block; margin-top: 16px; }
+#shop h3 { margin-top: 24px; margin-bottom: 10px; font-size: 18px; text-align: left; }
+.rek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rek.breed { grid-template-columns: 1fr; }
+.rek button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; font: 500 14px/1.3 system-ui, -apple-system, sans-serif; color: var(--voor); background: none; border: 2px solid color-mix(in srgb, var(--voor) 30%, transparent); border-radius: 14px; cursor: pointer; }
+.rek button[aria-pressed="true"] { border-color: var(--voor); box-shadow: inset 0 0 0 1px var(--voor); }
+.rek b { font-size: 15px; } .rek .stand { font-weight: 700; }
+.rek svg { width: 56px; height: 56px; }
+.rek .vlak { width: 56px; height: 40px; border-radius: 8px; border: 1px solid var(--voor); }
+.vlak[data-kleur="mayo"] { background: linear-gradient(90deg, #FFF1C9 50%, #4A3A0C 50%); } .vlak[data-kleur="augurk"] { background: linear-gradient(90deg, #CFE8B5 50%, #1F4A25 50%); } .vlak[data-kleur="nacht"] { background: linear-gradient(90deg, #CBD6FF 50%, #0B1440 50%); }
+.rek.breed button { display: grid; grid-template-columns: 1fr auto; text-align: left; justify-items: start; gap: 2px 12px; padding: 12px 14px; }
+.breed .uitleg { grid-area: 2 / 1; } .breed .stand { grid-area: 1 / 2 / span 2; align-self: center; }
+#shop .klein { margin-top: 24px; }
+.frietje { position: fixed; top: -60px; width: 9px; height: 46px; border-radius: 2px; background: #F8C93A; border: 1px solid #C98A12; pointer-events: none; animation: val 2.6s linear both; }
+@keyframes val { to { top: 105vh; } }
