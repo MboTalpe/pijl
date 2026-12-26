@@ -1,6 +1,6 @@
 // Alles offline. De versie wordt gezet door tools/versie.mjs, zodat alle bestanden altijd samen vernieuwen.
-const VERSIE = '84833dc3944d';
-const BESTANDEN = ['./', 'index.html', 'stijl.css', 'app.js', 'kern.js', 'data.js', 'manifest.webmanifest', 'icoon-180.png', 'icoon-512.png'];
+const VERSIE = '16c8bea1427a';
+const BESTANDEN = ['./', 'index.html', 'stijl.css', 'app.js', 'thema.js', 'schud.js', 'kern.js', 'data.js', 'manifest.webmanifest', 'icoon-180.png', 'icoon-512.png'];
 const NAAM = 'pijl-' + VERSIE;
 addEventListener('install', e => e.waitUntil(caches.open(NAAM)
   .then(c => c.addAll(BESTANDEN.map(b => new Request(b, { cache: 'reload' })))).then(() => skipWaiting())));

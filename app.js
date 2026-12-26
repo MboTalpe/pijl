@@ -1,6 +1,7 @@
 // Scherm en sensoren. Wat er getoond wordt, beslist kern.js.
 import * as data from './data.js';
 import { bepaal, volg } from './kern.js';
+import { maakSchud } from './schud.js';
 
 const el = id => document.getElementById(id);
 const pijl = el('pijl'), noord = el('noord'), titel = el('titel'), doe = el('doe'), knop = el('knop'), bron = el('bron');
@@ -36,6 +37,8 @@ function draai(e) {
   };
 }
 async function startKompas() {
+  // iPhone: beide vragen in dezelfde tik; een weigering van beweging kost enkel het schudden
+  try { window.DeviceMotionEvent?.requestPermission?.().catch(() => {}); } catch { /* mag mislukken */ }
   const D = window.DeviceOrientationEvent;
   if (!D) { kompas = { soort: 'geen' }; return; }
   if (typeof D.requestPermission === 'function') {
@@ -69,6 +72,8 @@ function lus(t) {
 async function wakker() { try { await navigator.wakeLock?.request('screen'); } catch { /* mag mislukken */ } }
 
 function begin() {
+  const schud = maakSchud(window.wisselThema);   // pas hier, zodat de 8-beweging vooraf niet meetelt
+  addEventListener('devicemotion', e => schud(e, performance.now()));
   document.body.classList.remove('vraag');
   knop.hidden = true; bron.hidden = true;
   wakker();

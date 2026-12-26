@@ -1,5 +1,5 @@
-:root { --voor: #000; --achter: #fff; }
-@media (prefers-color-scheme: dark) { :root { --voor: #fff; --achter: #000; } }
+:root { --voor: #000; --achter: #fff; color-scheme: light; }
+:root[data-thema="donker"] { --voor: #fff; --achter: #000; color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
