@@ -7,7 +7,7 @@ import { balk, effecten } from './shop.js';
 
 const el = id => document.getElementById(id);
 const pijl = el('pijl'), noord = el('noord'), titel = el('titel'), doe = el('doe'), knop = el('knop'), bron = el('bron'),
-  meters = el('meters'), upgrade = el('upgrade'), premium = el('premium'), prijs = el('prijs');
+  meters = el('meters'), upgrade = el('upgrade'), premium = el('premium');
 let locatie = null, locatieFout = null, kompas = null, getoond = null, vorigeFrame = 0;
 
 // ---------- locatie
@@ -98,18 +98,15 @@ knop.addEventListener('click', () => {
 }, { once: true });
 
 // ---------- premium
-const PRIJS = prijs.textContent, toonKnop = () => { upgrade.textContent = isPremium() ? 'Premium' : 'Upgrade to Premium'; upgrade.hidden = isPremium() && knop.hidden; };
-upgrade.addEventListener('click', () => { prijs.textContent = PRIJS; el('hoe').textContent = ''; premium.showModal(); });
+const toonKnop = () => { upgrade.textContent = isPremium() ? 'Premium' : 'Upgrade to Premium'; upgrade.hidden = isPremium() && knop.hidden; };
+upgrade.addEventListener('click', () => { el('hoe').textContent = ''; premium.showModal(); });
 el('sluit').addEventListener('click', () => premium.close());
 el('koop').addEventListener('click', () => { el('hoe').textContent = 'Vraag het aan wie je deze app doorstuurde.'; });
 const slot = maakSlot(() => {
-  prijs.textContent = wissel() ? 'Premium staat aan' : 'Premium staat uit'; toonKnop();
+  el('hoe').textContent = wissel() ? 'Premium staat aan' : 'Premium staat uit'; toonKnop();
   setTimeout(() => premium.close(), 1200);
 });
-prijs.addEventListener('pointerdown', () => slot.neer(performance.now()));
-prijs.addEventListener('pointerup', () => slot.op(performance.now()));
-for (const s of ['pointercancel', 'pointerleave']) prijs.addEventListener(s, () => slot.weg());
-prijs.addEventListener('contextmenu', e => e.preventDefault());
+el('ptitel').addEventListener('click', () => slot(performance.now()));
 toonKnop();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -34,7 +34,8 @@ body.vraag #onder { display: none; }
 .sluit { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; font-size: 22px; color: var(--voor); background: none; border: 0; cursor: pointer; }
 #beelden { display: flex; gap: 14px; justify-content: center; margin: 6px 0; }
 #beelden img { width: auto; height: min(42vh, 380px); border: 2px solid var(--voor); border-radius: 20px; }
-#prijs { padding: 10px 20px; font-size: 26px; font-weight: 700; touch-action: manipulation; -webkit-touch-callout: none; }
+#prijs b { display: block; font-size: 26px; }
+#ptitel { padding: 8px 20px; touch-action: manipulation; }
 #koop { padding: 18px 34px; font-size: 18px; color: var(--achter); background: var(--voor); border: 0; }
 #hoe { min-height: 1.4em; max-width: 22em; }
 .klein { font-size: 13px; }
