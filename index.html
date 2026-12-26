@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Pijl</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icoon-512.png">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="stylesheet" href="stijl.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p id="noord" hidden>Noord</p>
+<svg id="pijl" viewBox="-50 -50 100 100" role="img" aria-label="Pijl naar de McDonald's" hidden><path d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></svg>
+<div id="tekst" role="status"><h1 id="titel"></h1><p id="doe"></p></div>
+<button id="knop" type="button">Start</button>
+<p id="bron">Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+</body>
+</html>

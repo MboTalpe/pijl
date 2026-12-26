@@ -1,0 +1,26 @@
+:root { --voor: #000; --achter: #fff; }
+@media (prefers-color-scheme: dark) { :root { --voor: #fff; --achter: #000; } }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  display: grid; place-items: center; overflow: hidden;
+  background: var(--achter); color: var(--voor);
+  font: 500 18px/1.4 system-ui, -apple-system, sans-serif; text-align: center;
+  -webkit-user-select: none; user-select: none;
+}
+body > * { grid-area: 1 / 1; }
+#pijl { width: min(68vmin, 520px); height: min(68vmin, 520px); overflow: visible; will-change: transform; }
+#pijl path { fill: var(--voor); }
+#tekst { padding: 24px; max-width: 26em; text-wrap: balance; }
+#titel { font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
+#titel:empty, #doe:empty { display: none; }
+#knop {
+  font: 600 22px/1 system-ui, -apple-system, sans-serif; color: var(--achter); background: var(--voor);
+  border: 0; border-radius: 999px; padding: 20px 44px; cursor: pointer;
+}
+#knop:focus-visible, a:focus-visible { outline: 3px solid var(--voor); outline-offset: 4px; }
+body.vraag #knop { align-self: end; margin-bottom: 22vh; }
+#noord { align-self: start; margin-top: max(20px, env(safe-area-inset-top)); font-size: 15px; }
+#bron { align-self: end; margin-bottom: max(20px, env(safe-area-inset-bottom)); font-size: 13px; }
+a { color: inherit; }
