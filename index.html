@@ -29,7 +29,7 @@
 <g id="s-regenboog"><path fill="url(#k-regenboog)" d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></g>
 <g id="s-goud"><path fill="url(#k-goud)" stroke="#8F6412" stroke-width="1.4" stroke-linejoin="round" d="M0-46 34-8 23 2 7.5-15V46h-15V-15L-23 2-34-8Z"/></g>
 </defs></svg>
-<svg id="pijl" viewBox="-50 -50 100 100" role="img" aria-label="Pijl naar de McDonald's" hidden><use id="vorm" href="#s-gewoon"/></svg>
+<svg id="pijl" viewBox="-50 -50 100 100" role="img" aria-label="Pijl naar de McDonald's" hidden><circle id="tikvlak" r="50" fill="none"/><use id="vorm" href="#s-gewoon"/></svg>
 <div id="tekst" role="status"><h1 id="titel"></h1><p id="doe"></p></div>
 <button id="knop" type="button">Start</button>
 <div id="onder">
@@ -57,6 +57,12 @@
 <h3>Achtergronden</h3><div id="rek-achtergrond" class="rek"></div>
 <h3>Extra's</h3><div id="rek-extra" class="rek breed"></div>
 <p class="klein">Nepgeld. Er wordt nooit iets aangerekend. Hobbyproject, niet van McDonald's.</p>
+</dialog>
+<dialog id="spel" aria-label="Snake">
+<header><p id="score" role="status"></p><p id="record"></p></header>
+<button id="spelsluit" class="sluit" type="button" aria-label="Sluiten">✕</button>
+<div id="veld"><canvas id="bord" tabindex="-1" autofocus role="img" aria-label="Speelveld: de pijl is een slang die frietjes eet"></canvas></div>
+<footer><p id="hint" role="status"></p><button id="opnieuw" type="button" hidden>Opnieuw</button></footer>
 </dialog>
 </body>
 </html>

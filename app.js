@@ -4,6 +4,7 @@ import { bepaal, volg } from './kern.js';
 import { maakSchud } from './schud.js';
 import { isPremium, maakSlot, wissel } from './premium.js';
 import { balk, effecten } from './shop.js';
+import { speelt, startSpel } from './spel.js';
 
 const el = id => document.getElementById(id);
 const pijl = el('pijl'), noord = el('noord'), titel = el('titel'), doe = el('doe'), knop = el('knop'), bron = el('bron'),
@@ -71,7 +72,7 @@ function toon(u, t) {
   if (doe.textContent !== b) doe.textContent = b;
 }
 function lus(t) {
-  toon(bepaal({ veilig: isSecureContext, locatie, locatieFout, kompas, data, nu: Date.now() }), t);
+  if (!speelt()) toon(bepaal({ veilig: isSecureContext, locatie, locatieFout, kompas, data, nu: Date.now() }), t);
   vorigeFrame = t;
   requestAnimationFrame(lus);
 }
@@ -108,5 +109,9 @@ const slot = maakSlot(() => {
 });
 el('ptitel').addEventListener('click', () => slot(performance.now()));
 toonKnop();
+
+// ---------- verborgen spelletje: vijf keer op de pijl tikken
+const tikPijl = maakSlot(() => startSpel(getoond ?? 0));
+pijl.addEventListener('click', () => tikPijl(performance.now()));
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

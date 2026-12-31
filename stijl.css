@@ -73,3 +73,19 @@ button:focus-visible { outline: 3px solid var(--voor); outline-offset: 3px; }
 #shop .klein { margin-top: 24px; }
 .frietje { position: fixed; top: -60px; width: 9px; height: 46px; border-radius: 2px; background: #F8C93A; border: 1px solid #C98A12; pointer-events: none; animation: val 2.6s linear both; }
 @keyframes val { to { top: 105vh; } }
+
+#pijl { pointer-events: none; -webkit-tap-highlight-color: transparent; }
+#tikvlak { pointer-events: all; touch-action: manipulation; }
+#spel { margin: 0; border: 0; width: 100%; max-width: none; height: 100%; max-height: none; overflow: hidden; background: var(--achter); color: var(--voor); touch-action: none; overscroll-behavior: none;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+#spel[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 12px; }
+#spel header { display: flex; align-items: baseline; gap: 14px; min-height: 40px; padding-right: 48px; font-variant-numeric: tabular-nums; }
+#score { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+#veld { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; }
+#bord { display: block; border: 2px solid var(--voor); border-radius: 4px; outline: none; }
+#spel footer { display: grid; justify-items: center; align-content: start; gap: 10px; height: 88px; }
+#opnieuw { font: 600 18px/1 system-ui, -apple-system, sans-serif; color: var(--achter); background: var(--voor); border: 0; border-radius: 999px; padding: 15px 32px; cursor: pointer; touch-action: manipulation; }
+@media (max-height: 500px) and (orientation: landscape) {
+  #spel[open] { grid-template: auto minmax(0, 1fr) / 150px minmax(0, 1fr) 48px; }
+  #spel header { flex-direction: column; gap: 0; padding: 0; } #veld { grid-area: 1 / 2 / span 2; } #spel footer { grid-area: 2 / 1; height: auto; justify-items: start; text-align: left; }
+}
