@@ -44,8 +44,8 @@ export function maakSlang(kolommen, rijen, toeval = Math.random) {
     },
   };
 }
-/** Speelveld dat de ruimte vult: 13 vakjes op de korte kant, nooit meer dan 22 op de lange. */
-export function veldmaat(breed, hoog) {
-  const kort = 13, vak = Math.max(1, Math.min(breed, hoog)) / kort, lang = n => Math.max(kort, Math.min(22, Math.floor(n / vak)));
+/** Speelveld dat de ruimte vult: `kort` vakjes op de korte kant, nooit meer dan 22 op de lange. */
+export function veldmaat(breed, hoog, kort = 13) {
+  const vak = Math.max(1, Math.min(breed, hoog)) / kort, lang = n => Math.max(kort, Math.min(22, Math.floor(n / vak)));
   return breed < hoog ? [kort, lang(hoog)] : [lang(breed), kort];
 }

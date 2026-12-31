@@ -1,10 +1,12 @@
 // Verborgen spelletje: vijf keer op de pijl tikken en de pijl wordt een slang die frietjes eet.
 import { maakSlang, veldmaat } from './slang.js';
+import { maak2d } from './teken2d.js';
+import { maak3d } from './teken3d.js';
 const el = id => document.getElementById(id);
-const venster = el('spel'), veld = el('veld'), bord = el('bord'), ctx = bord.getContext('2d'), score = el('score'), record = el('record'), hint = el('hint'), opnieuw = el('opnieuw');
-const INTRO = 550, VEEG = 22;   // ms, px
+const venster = el('spel'), veld = el('veld'), score = el('score'), record = el('record'), hint = el('hint'), opnieuw = el('opnieuw');
+const VEEG = 22;   // px
 const toetsen = { ArrowUp: 'op', ArrowDown: 'neer', ArrowLeft: 'links', ArrowRight: 'rechts', KeyW: 'op', KeyS: 'neer', KeyA: 'links', KeyD: 'rechts' }; // e.code: plaats op het toetsenbord, dus ook ZQSD
-let slang = null, vak = 0, frame = 0, vorige = 0, over = 0, begin = 0, hoek0 = 0, vinger = null;
+let bord = el('bord'), slang = null, frame = 0, vorige = 0, over = 0, vinger = null;
 
 let beste = (() => { try { const n = Number(localStorage.getItem('pijl-slang')); return Number.isSafeInteger(n) && n > 0 ? n : 0; } catch { return 0; } })();
 const frietjes = n => n === 1 ? '1 frietje' : `${n} frietjes`;
@@ -25,62 +27,20 @@ function tekst() {
 }
 
 // ---------- tekenen
-const mix = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-function verf(voor) { // dezelfde skins als de pijl
-  const h = slang.rijen * vak, b = slang.kolommen * vak, loop = (g, s) => { for (const [p, k] of s) g.addColorStop(p, k); return g; };
-  switch (el('vorm').getAttribute('href')) {
-    case '#s-friet': return { vul: '#F8C93A', rand: '#C98A12' };
-    case '#s-ketchup': return { vul: '#D7261E' };
-    case '#s-regenboog': return { vul: loop(ctx.createLinearGradient(0, 0, 0, h), [[0, '#E5352B'], [.2, '#F58A1F'], [.4, '#F4CC22'], [.6, '#3BA64A'], [.8, '#2B72D9'], [1, '#8A3FC4']]) };
-    case '#s-goud': return { vul: loop(ctx.createLinearGradient(0, 0, b, h), [[0, '#FFF0A8'], [.3, '#E3B02C'], [.5, '#FFE68A'], [.75, '#B8821A'], [1, '#EBC04A']]), rand: '#8F6412' };
-    default: return { vul: voor };
-  }
-}
-function tekenFriet([k, r], schaal = 1) {
-  ctx.save(); ctx.translate((k + .5) * vak, (r + .5) * vak); ctx.scale(vak * schaal, vak * schaal);
-  ctx.lineWidth = .035; ctx.fillStyle = '#F8C93A'; ctx.strokeStyle = '#C98A12';
-  for (const [x, top, kantel] of [[-.2, -.32, -.16], [.2, -.34, .16], [-.07, -.44, -.05], [.08, -.4, .06]]) {
-    ctx.save(); ctx.translate(x, .1); ctx.rotate(kantel); ctx.beginPath(); ctx.rect(-.06, top - .1, .12, .3 - top); ctx.fill(); ctx.stroke(); ctx.restore();
-  }
-  ctx.fillStyle = '#D7261E'; ctx.strokeStyle = '#8E1510';
-  ctx.beginPath(); ctx.moveTo(-.33, -.08); ctx.quadraticCurveTo(0, .1, .33, -.08); ctx.lineTo(.24, .43); ctx.lineTo(-.24, .43); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.restore();
-}
-function tekenSlang(f, voor) {
-  const { lijf, staart, richting, fase } = slang, { vul, rand } = verf(voor), p = v => [(v[0] + .5) * vak, (v[1] + .5) * vak];
-  const gestart = staart || slang.gegeten;
-  const kop = p(gestart ? mix(lijf[1], lijf[0], f) : lijf[0]), voorkant = [kop[0] + richting[0] * vak * .25, kop[1] + richting[1] * vak * .25], punten = [voorkant, kop, ...lijf.slice(1).map(p)];   // steel loopt door tot in de punt
-  if (staart) punten.push(p(mix(staart, lijf.at(-1), f)));
-  const steel = () => { ctx.beginPath(); punten.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); };
-  // de kop is die van de pijl: zelfde vorm, zonder steel
-  const punt = () => { ctx.save(); ctx.translate(...kop); ctx.rotate(Math.atan2(richting[0], -richting[1])); ctx.scale(vak, vak);
-    ctx.beginPath(); for (const [x, y] of [[0, -.5], [.58, .13], [.38, .32], [0, -.1], [-.38, .32], [-.58, .13]]) ctx.lineTo(x, y); ctx.closePath(); ctx.restore(); };
-  ctx.save();
-  if (fase === 'dood') ctx.globalAlpha = .45;
-  ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
-  if (rand) { ctx.strokeStyle = rand; ctx.lineWidth = vak * .4; steel(); punt(); ctx.lineWidth = vak * .08; ctx.stroke(); }
-  ctx.strokeStyle = vul; ctx.lineWidth = vak * .32; steel(); ctx.fillStyle = vul; punt(); ctx.fill();
-  ctx.restore();
+let schilder = null;
+function kiesSchilder() { // 3D als het kan, anders plat
+  if (schilder) return;
+  try { schilder = maak3d(bord); } catch (e) { console.warn('3D lukt niet:', e); const vers = bord.cloneNode(); bord.replaceWith(vers); bord = vers; }   // een doek met WebGL kan niet meer plat
+  schilder ??= maak2d(bord);
+  venster.classList.toggle('plat', schilder.plat);
 }
 function teken(t) {
-  const { kolommen, rijen, friet, gegeten, fase } = slang, dpr = bord.width / (kolommen * vak), f = fase === 'bezig' || fase === 'pauze' ? Math.min(1, over / slang.tempo) : 1;
-  const voor = getComputedStyle(venster).color, intro = 1 - (1 - Math.min(1, (t - begin) / INTRO)) ** 3;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, kolommen * vak, rijen * vak);
-  if (friet) tekenFriet(friet, intro);
-  if (gegeten && f < .5) tekenFriet(gegeten);
-  if (intro < 1 && fase === 'klaar') { // de grote pijl krimpt tot slang
-    const x = (slang.lijf[0][0] + .5) * vak, y = (slang.lijf[0][1] + 2) * vak, s = 1 + 1.2 * (1 - intro);
-    ctx.translate(x, y); ctx.rotate(hoek0 * (1 - intro)); ctx.scale(s, s); ctx.translate(-x, -y);
-  }
-  tekenSlang(f, voor);
+  const { fase } = slang, f = fase === 'bezig' || fase === 'pauze' ? Math.min(1, over / slang.tempo) : 1, stijl = getComputedStyle(venster);
+  schilder.teken(slang, t, f, { naam: el('vorm').getAttribute('href'), voor: stijl.color, achter: stijl.backgroundColor });
 }
 function pas() { // enkel de maat; een lopend spel houdt zijn vakjes, ook als je de gsm draait
-  if (!slang) return;
-  const { kolommen: k, rijen: r } = slang, dpr = devicePixelRatio || 1;
-  vak = Math.max(4, Math.floor(Math.min((veld.clientWidth - 4) / k, (veld.clientHeight - 4) / r)));
-  bord.style.width = k * vak + 4 + 'px'; bord.style.height = r * vak + 4 + 'px';   // + 2 px rand aan elke kant
-  bord.width = Math.round(k * vak * dpr); bord.height = Math.round(r * vak * dpr);
-  teken(performance.now());
+  const r = veld.getBoundingClientRect(), v = venster.getBoundingClientRect();
+  schilder.pas({ x: r.x - v.x, y: r.y - v.y, breed: r.width, hoog: r.height });
 }
 
 // ---------- spel
@@ -94,11 +54,12 @@ function lus(t) {
   teken(t);
 }
 function nieuw(hoek = 0) {
-  slang = maakSlang(...veldmaat(veld.clientWidth, veld.clientHeight));
-  over = 0; vinger = null;
-  hoek0 = Math.atan2(Math.sin(hoek * Math.PI / 180), Math.cos(hoek * Math.PI / 180));   // kortste draai
-  begin = matchMedia('(prefers-reduced-motion: reduce)').matches ? -INTRO : performance.now();
-  tekst(); pas(); bord.focus({ preventScroll: true });
+  const t = performance.now(), rad = hoek * Math.PI / 180;
+  kiesSchilder();
+  slang = maakSlang(...veldmaat(veld.clientWidth, veld.clientHeight * schilder.rek, schilder.kort));
+  over = 0; vinger = null; vorige = t;
+  pas(); schilder.nieuw(slang, Math.atan2(Math.sin(rad), Math.cos(rad)), t);   // kortste draai
+  tekst(); bord.focus({ preventScroll: true });
 }
 function stuur(naam) {
   const voor = slang.fase;
@@ -112,7 +73,7 @@ function pauzeer() { if (venster.open && slang?.fase === 'bezig') { slang.pauzee
 export function startSpel(hoek) {
   if (venster.open) return;
   venster.showModal(); nieuw(hoek);
-  vorige = performance.now(); frame = requestAnimationFrame(lus);
+  frame = requestAnimationFrame(lus);
 }
 venster.addEventListener('close', () => cancelAnimationFrame(frame));
 el('spelsluit').addEventListener('click', () => venster.close());
@@ -133,4 +94,4 @@ venster.addEventListener('pointermove', e => {
 for (const s of ['pointerup', 'pointercancel']) venster.addEventListener(s, e => { if (vinger?.id === e.pointerId) vinger = null; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauzeer(); });
 addEventListener('blur', pauzeer);
-new ResizeObserver(() => { if (venster.open) pas(); }).observe(veld);
+new ResizeObserver(() => { if (venster.open && schilder) pas(); }).observe(veld);
